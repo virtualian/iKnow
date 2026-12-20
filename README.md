@@ -70,6 +70,15 @@ python3 server.py
 
 Then open the link it prints. `ctrl-c` stops it.
 
+Apple's `python3` saves its compiled bytecode in
+`~/Library/Caches/com.apple.python`, outside the repo. To keep every write
+inside the repo, in its git-ignored `__pycache__/`, start it like this
+instead:
+
+```sh
+PYTHONPYCACHEPREFIX="$PWD/__pycache__" python3 server.py
+```
+
 ```text
   open this link to read the store:
 
